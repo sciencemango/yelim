@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>탈출 게임</title>
+
+<style>
+
+  body {
+
+    font-family: Arial;
+
+    background: black;
+
+    color: white;
+
+    text-align: center;
+
+    padding-top: 80px;
+
+  }
+
+  .box {
+
+    width: 350px;
+
+    margin: auto;
+
+    background: #222;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+  }
+
+  button {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 10px 0;
+
+    padding: 10px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+  }
+
+  .good { background: #4CAF50; color: white; }
+
+  .bad { background: #f44336; color: white; }
+
+  .neutral { background: #2196F3; color: white; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+  <h2 id="story">너는 이상한 방에서 깨어났다.</h2>
+
+  <div id="choices">
+
+    <button class="neutral" onclick="choose(1)">문을 연다</button>
+
+    <button class="neutral" onclick="choose(2)">창문을 본다</button>
+
+    <button class="neutral" onclick="choose(3)">소리를 듣는다</button>
+
+  </div>
+
+</div>
+
+<script>
+
+function choose(option) {
+
+  const story = document.getElementById("story");
+
+  const choices = document.getElementById("choices");
+
+  if (option === 1) {
+
+    story.innerText = "문을 열었다... 복도가 보인다.";
+
+    choices.innerHTML = `
+
+      <button class="good" onclick="win()">복도로 나간다</button>
+
+      <button class="bad" onclick="gameOver()">다시 방으로 들어간다</button>
+
+    `;
+
+  }
+
+  else if (option === 2) {
+
+    story.innerText = "창문은 잠겨있다. 하지만 깨진 틈이 보인다.";
+
+    choices.innerHTML = `
+
+      <button class="good" onclick="win()">틈으로 탈출</button>
+
+      <button class="bad" onclick="gameOver()">포기한다</button>
+
+    `;
+
+  }
+
+  else {
+
+    story.innerText = "벽 너머에서 발소리가 들린다...";
+
+    choices.innerHTML = `
+
+      <button class="bad" onclick="gameOver()">소리 쪽으로 간다</button>
+
+      <button class="good" onclick="win()">조용히 숨는다</button>
+
+    `;
+
+  }
+
+}
+
+function win() {
+
+  document.getElementById("story").innerText = "🎉 탈출 성공!";
+
+  document.getElementById("choices").innerHTML =
+
+    `<button class="good" onclick="location.reload()">다시하기</button>`;
+
+}
+
+function gameOver() {
+
+  document.getElementById("story").innerText = "💀 잡혔다... 게임 오버";
+
+  document.getElementById("choices").innerHTML =
+
+    `<button class="bad" onclick="location.reload()">다시하기</button>`;
+
+}
+
+</script>
+
+</body>
+
+</html>
